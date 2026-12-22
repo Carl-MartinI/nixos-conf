@@ -11,14 +11,14 @@
     ];
 
   # Use the systemd-boot EFI boot loader.
-#  boot.loader.systemd-boot.enable = true;
-#  boot.loader.efi.canTouchEfiVariables = true;
+  #  boot.loader.systemd-boot.enable = true;
+  #  boot.loader.efi.canTouchEfiVariables = true;
 
-boot.loader.grub.enable = true;  
-boot.loader.grub.useOSProber = true;  
-boot.loader.grub.device = "nodev";  
-boot.loader.grub.efiSupport = true;  
-boot.loader.efi.canTouchEfiVariables = true;  
+  boot.loader.grub.enable = true;  
+  boot.loader.grub.useOSProber = true;  
+  boot.loader.grub.device = "nodev";  
+  boot.loader.grub.efiSupport = true;  
+  boot.loader.efi.canTouchEfiVariables = true;  
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -61,8 +61,18 @@ boot.loader.efi.canTouchEfiVariables = true;
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
+  };
+
   # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
+  services.pulseaudio = {
+    enable = false;
+    package = pkgs.pulseaudioFull;
+  };
+  services.blueman.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
