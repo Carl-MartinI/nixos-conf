@@ -78,8 +78,12 @@
     packages = with pkgs; [
       tree-sitter
       neovim
+      spotify
       meld
       thunderbird
+      gcc
+      gnumake
+      discord
     ];
   };
 
