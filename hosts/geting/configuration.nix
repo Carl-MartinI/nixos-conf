@@ -11,19 +11,19 @@
     ];
 
   # Use the systemd-boot EFI boot loader.
-  #  boot.loader.systemd-boot.enable = true;
-  #  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.loader.grub.enable = true;  
-  boot.loader.grub.useOSProber = true;  
-  boot.loader.grub.device = "nodev";  
-  boot.loader.grub.efiSupport = true;  
-  boot.loader.efi.canTouchEfiVariables = true;  
+  #boot.loader.grub.enable = true;
+  #boot.loader.grub.useOSProber = true;
+  #boot.loader.grub.device = "nodev";
+  #boot.loader.grub.efiSupport = true;
+  #boot.loader.efi.canTouchEfiVariables = true;
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  networking.hostName = "waffle"; # Define your hostname.
+  networking.hostName = "geting"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -33,21 +33,21 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  # Enable network manager applet
+  programs.nm-applet.enable = true;
+
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_SE.UTF-8";
 
+  # Enable the X11 windowing system.
   services.xserver.enable = true;
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
-  };
+
+  # Enable the LXQT Desktop Environment.
+  services.xserver.displayManager.lightdm.enable = true;
+  services.xserver.desktopManager.lxqt.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {

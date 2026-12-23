@@ -6,9 +6,16 @@
   };
 
   outputs = {self, nixpkgs, ...}: {
-    nixosConfigurations.waffle = nixpkgs.lib.nixosSystem {
+    nixosConfigurations = {
+      waffle = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [./hosts/waffle/configuration.nix];
+      };
+      geting = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [./hosts/geting/configuration.nix];
+      };
     };
   };
 }
+
